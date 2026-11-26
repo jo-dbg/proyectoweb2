@@ -1,0 +1,195 @@
+/* ===== Paleta (cámbiala aquí) ===== */
+:root {
+    --fondo: #0d0d1a;
+    --superficie: #17172b;
+    --superficie-2: #1f1f3a;
+    --dorado: #f5b82e;
+    --dorado-oscuro: #d99a0b;
+    --rojo: #e5383b;
+    --texto: #ece9f5;
+    --texto-suave: #9c99b8;
+}
+
+/* ===== Base ===== */
+body {
+    min-height: 100vh;
+    color: var(--texto);
+    background:
+        radial-gradient(circle at 15% 0%, rgba(124, 58, 237, 0.18), transparent 45%),
+        radial-gradient(circle at 90% 20%, rgba(229, 56, 59, 0.10), transparent 40%),
+        var(--fondo);
+    background-attachment: fixed;
+}
+
+::selection {
+    background: var(--dorado);
+    color: var(--fondo);
+}
+
+.container {
+    animation: aparecer 0.5s ease both;
+}
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Barra de navegación ===== */
+.barra {
+    background: linear-gradient(90deg, #0d0d1a, #1f1f3a);
+    border-bottom: 2px solid var(--dorado);
+    box-shadow: 0 4px 20px rgba(245, 184, 46, 0.15);
+}
+
+.barra .navbar-brand {
+    color: var(--dorado);
+    letter-spacing: 1px;
+}
+
+.barra .nav-link {
+    color: var(--texto-suave);
+    transition: color 0.2s;
+}
+
+.barra .nav-link:hover {
+    color: var(--dorado);
+}
+
+.logo {
+    height: 38px;
+    width: 38px;
+    object-fit: contain;
+    border-radius: 50%;
+    border: 2px solid var(--dorado);
+    padding: 2px;
+    background: var(--fondo);
+}
+
+/* ===== Títulos ===== */
+h2 {
+    color: var(--texto);
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-top: 10px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--dorado), var(--rojo));
+}
+
+/* ===== Tarjetas ===== */
+.card {
+    background: var(--superficie);
+    color: var(--texto);
+    border-radius: 1rem;
+    outline: 1px solid rgba(255, 255, 255, 0.07);
+    outline-offset: -1px;
+}
+
+.tarjeta {
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 1rem 2rem rgba(245, 184, 46, 0.22) !important;
+}
+
+.tarjeta .card-title {
+    color: var(--texto);
+    transition: color 0.2s;
+}
+
+.tarjeta:hover .card-title {
+    color: var(--dorado);
+}
+
+/* ===== Pósters ===== */
+.poster {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.tarjeta:hover .poster {
+    transform: scale(1.06);
+}
+
+/* ===== Formularios ===== */
+.form-label {
+    color: var(--texto-suave);
+    font-weight: 500;
+}
+
+.form-control {
+    background: var(--superficie-2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: var(--texto);
+}
+
+.form-control:focus {
+    background: var(--superficie-2);
+    color: var(--texto);
+    border-color: var(--dorado);
+    box-shadow: 0 0 0 0.2rem rgba(245, 184, 46, 0.25);
+}
+
+.form-control::placeholder {
+    color: var(--texto-suave);
+}
+
+.form-control::file-selector-button {
+    background: var(--dorado);
+    color: var(--fondo);
+    border: 0;
+    font-weight: 600;
+}
+
+/* ===== Botones ===== */
+.btn {
+    font-weight: 600;
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn-primary {
+    --bs-btn-color: #1a1205;
+    --bs-btn-bg: var(--dorado);
+    --bs-btn-border-color: var(--dorado);
+    --bs-btn-hover-color: #1a1205;
+    --bs-btn-hover-bg: var(--dorado-oscuro);
+    --bs-btn-hover-border-color: var(--dorado-oscuro);
+    --bs-btn-active-color: #1a1205;
+    --bs-btn-active-bg: var(--dorado-oscuro);
+    --bs-btn-active-border-color: var(--dorado-oscuro);
+    box-shadow: 0 0.4rem 1rem rgba(245, 184, 46, 0.25);
+}
+
+.btn-light {
+    --bs-btn-color: var(--dorado);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--dorado);
+    --bs-btn-hover-color: var(--fondo);
+    --bs-btn-hover-bg: var(--dorado);
+    --bs-btn-hover-border-color: var(--dorado);
+}
+
+/* ===== Mensajes ===== */
+.text-muted {
+    color: var(--texto-suave) !important;
+}
+
+.alert-danger {
+    background: rgba(229, 56, 59, 0.15);
+    border: 1px solid var(--rojo);
+    color: #ffb3b5;
+}
